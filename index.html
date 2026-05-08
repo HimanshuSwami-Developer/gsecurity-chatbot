@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>G Security Chatbot</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+<style>
+
+::-webkit-scrollbar{
+  width:4px;
+  height:4px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#d1d5db;
+  border-radius:20px;
+}
+
+</style>
+
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<!-- TOGGLE -->
+
+<div
+id="chatToggle"
+class="fixed bottom-5 right-5 z-50 w-16 h-16 rounded-full bg-green-500 text-white flex items-center justify-center text-2xl shadow-2xl cursor-pointer">
+
+  <i class="fa-solid fa-comment"></i>
+
+</div>
+
+<!-- CHAT -->
+
+<div
+id="chatContainer"
+class="fixed bottom-24 right-5 w-[380px] h-[700px] bg-white rounded-[32px] overflow-hidden hidden flex-col shadow-2xl z-50 max-md:w-full max-md:h-full max-md:bottom-0 max-md:right-0 max-md:rounded-none">
+
+<!-- PREMIUM CHAT HEADER -->
+
+<div
+class="relative overflow-hidden bg-gradient-to-br from-[#059669] via-[#16a34a] to-[#4ade80] px-5 pt-5 pb-7 shrink-0">
+
+  <!-- BACKGROUND EFFECTS -->
+
+  <div class="absolute -top-16 -right-10 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
+
+  <div class="absolute -bottom-10 left-0 w-56 h-56 bg-black/10 rounded-full blur-3xl"></div>
+
+  <div class="absolute top-0 right-0 opacity-10">
+
+    <div class="grid grid-cols-6 gap-2 p-6">
+
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+
+    </div>
+
+  </div>
+
+  <!-- TOP -->
+
+  <div class="relative flex items-start justify-between z-10">
+
+    <!-- LEFT -->
+
+    <div class="flex items-center gap-4">
+
+      <!-- TEAM IMAGES -->
+
+      <div class="flex items-center relative">
+
+        <img
+        src="https://i.pravatar.cc/100?img=1"
+        class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-lg"/>
+
+        <img
+        src="https://i.pravatar.cc/100?img=2"
+        class="w-10 h-10 rounded-full border-2 border-white object-cover -ml-4 shadow-lg"/>
+
+        <img
+        src="https://i.pravatar.cc/100?img=3"
+        class="w-10 h-10 rounded-full border-2 border-white object-cover -ml-4 shadow-lg"/>
+
+        <!-- ONLINE -->
+
+        <div class="absolute bottom-0 right-0 w-4 h-4 bg-lime-300 border-2 border-white rounded-full"></div>
+
+      </div>
+
+
+    </div>
+
+    <!-- CLOSE -->
+
+    <button
+    id="closeChat"
+    class="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-white/25 transition-all duration-300 shadow-lg">
+
+      ✕
+
+    </button>
+
+  </div>
+
+  <!-- TEXT -->
+
+  <div class="relative mt-2 z-10">
+
+    <h1 class="text-[22px] font-semibold text-white tracking-tight flex items-center gap-2">
+
+      Hi 👋
+
+    </h1>
+
+    <div class="w-12 h-1 rounded-full bg-green-300/70 mt-4"></div>
+
+    <p class="mt-2 text-white/90 text-[16px] leading-7 w-[270px] font-light">
+
+      Thank you for contacting
+
+      <span class="font-semibold text-white">
+        G Security & Training
+      </span>
+
+    </p>
+
+  </div>
+
+</div>
+
+  <!-- CONTENT -->
+
+  <div
+  id="tabContent"
+  class="flex-1 overflow-hidden bg-gray-50 relative">
+
+    <!-- HOME -->
+
+    <div
+    id="homeTab"
+    class="h-full overflow-y-auto p-4">
+
+      <!-- MESSAGE -->
+
+      <div
+      onclick="switchTab('messages')"
+      class="bg-white rounded-3xl p-5 mb-4 shadow cursor-pointer">
+
+        <div class="flex items-start justify-between">
+
+          <div>
+
+            <h3 class="text-lg font-semibold">
+              Send us a message
+            </h3>
+
+            <p class="text-gray-500 text-sm mt-1">
+              We typically reply within minutes
+            </p>
+
+          </div>
+
+          <span class="text-green-500 text-xl">
+            ➜
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- HELP -->
+
+      <div
+      onclick="switchTab('help')"
+      class="bg-white rounded-3xl p-5 mb-5 shadow cursor-pointer">
+
+        <div class="flex items-start justify-between">
+
+          <div>
+
+            <h3 class="text-lg font-semibold">
+              Search for help
+            </h3>
+
+            <p class="text-gray-500 text-sm mt-1">
+              Find FAQs and answers instantly
+            </p>
+
+          </div>
+
+          <span class="text-green-500 text-xl">
+            🔍
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- QUICK -->
+
+      <div class="space-y-3">
+
+        <button
+        onclick="quickMessage('I want to book a course')"
+        class="w-full bg-white rounded-full px-5 py-4 text-left shadow text-green-600 font-semibold">
+
+          I want to book a course
+
+        </button>
+
+        <button
+        onclick="quickMessage('Tell me all available courses')"
+        class="w-full bg-white rounded-full px-5 py-4 text-left shadow text-green-600 font-semibold">
+
+          View available courses
+
+        </button>
+
+        <button
+        onclick="quickMessage('What is the price of courses?')"
+        class="w-full bg-white rounded-full px-5 py-4 text-left shadow text-green-600 font-semibold">
+
+          Course prices
+
+        </button>
+
+        <button
+        onclick="quickMessage('How can I contact support?')"
+        class="w-full bg-white rounded-full px-5 py-4 text-left shadow text-green-600 font-semibold">
+
+          Contact support
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- MESSAGE TAB -->
+
+    <div
+    id="messagesTab"
+    class="hidden h-full flex-col relative">
+
+      <!-- MESSAGES -->
+
+      <div
+      id="messages"
+      class="flex-1 overflow-y-auto p-4 pb-40 flex flex-col gap-4">
+
+        <div class="bg-gray-200 rounded-3xl rounded-bl-md px-4 py-3 max-w-[85%]">
+          Hello 👋 <br><br>
+          How can I help you today?
+        </div>
+
+      </div>
+
+      <!-- SUGGESTIONS -->
+
+```html
+<!-- COMPACT FLOATING SUGGESTIONS -->
+
+<div
+class="absolute right-3 bottom-[88px] z-20 flex flex-col gap-2 items-end">
+
+  <button
+  onclick="quickMessage('I want to book a course')"
+  class="flex items-center gap-2 bg-gradient-to-r from-[#dcfce7] to-[#bbf7d0] border border-[#86efac] pr-3 pl-2 py-2 rounded-full shadow-lg hover:scale-105 transition-all duration-300">
+
+    <div class="w-7 h-7 rounded-full bg-green-600 text-white flex items-center justify-center text-[11px]">
+
+      <i class="fa-solid fa-calendar"></i>
+
+    </div>
+
+    <span class="text-[12px] font-semibold text-green-900 whitespace-nowrap">
+      Book Course
+    </span>
+
+  </button>
+
+  <button
+  onclick="quickMessage('Tell me available courses')"
+  class="flex items-center gap-2 bg-gradient-to-r from-[#dcfce7] to-[#bbf7d0] border border-[#86efac] pr-3 pl-2 py-2 rounded-full shadow-lg hover:scale-105 transition-all duration-300">
+
+    <div class="w-7 h-7 rounded-full bg-green-700 text-white flex items-center justify-center text-[11px]">
+
+      <i class="fa-solid fa-graduation-cap"></i>
+
+    </div>
+
+    <span class="text-[12px] font-semibold text-green-900 whitespace-nowrap">
+      Courses
+    </span>
+
+  </button>
+
+  <button
+  onclick="quickMessage('What are your prices?')"
+  class="flex items-center gap-2 bg-gradient-to-r from-[#dcfce7] to-[#bbf7d0] border border-[#86efac] pr-3 pl-2 py-2 rounded-full shadow-lg hover:scale-105 transition-all duration-300">
+
+    <div class="w-7 h-7 rounded-full bg-green-800 text-white flex items-center justify-center text-[11px]">
+
+      <i class="fa-solid fa-tags"></i>
+
+    </div>
+
+    <span class="text-[12px] font-semibold text-green-900 whitespace-nowrap">
+      Prices
+    </span>
+
+  </button>
+
+</div>
+```
+
+
+      <!-- INPUT -->
+
+      <div class="absolute bottom-0 left-0 right-0 bg-white border-t p-3 flex gap-2">
+
+        <input
+        id="messageInput"
+        type="text"
+        placeholder="Type your message..."
+        class="flex-1 bg-gray-100 rounded-2xl px-4 outline-none"/>
+
+        <button
+        onclick="sendMessage()"
+        class="w-12 h-12 rounded-2xl bg-green-500 text-white">
+
+          ➤
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- HELP TAB -->
+
+    <div
+    id="helpTab"
+    class="hidden h-full overflow-y-auto p-4">
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+
+  <div class="h-[72px] border-t bg-white flex shrink-0">
+
+    <button
+    onclick="switchTab('home')"
+    class="tab-btn flex-1 flex flex-col items-center justify-center text-green-500">
+
+      <i class="fa-solid fa-house text-lg"></i>
+
+      <span class="text-xs mt-1">
+        Home
+      </span>
+
+    </button>
+
+    <button
+    onclick="switchTab('messages')"
+    class="tab-btn flex-1 flex flex-col items-center justify-center text-gray-400">
+
+      <i class="fa-regular fa-message text-lg"></i>
+
+      <span class="text-xs mt-1">
+        Messages
+      </span>
+
+    </button>
+
+    <button
+    onclick="switchTab('help')"
+    class="tab-btn flex-1 flex flex-col items-center justify-center text-gray-400">
+
+      <i class="fa-regular fa-circle-question text-lg"></i>
+
+      <span class="text-xs mt-1">
+        Help
+      </span>
+
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+const messages =
+$("#messages");
+
+const input =
+$("#messageInput");
+
+/* TOGGLE */
+
+$("#chatToggle").click(function(){
+
+  $("#chatContainer").css(
+    "display",
+    "flex"
+  );
+
+});
+
+$("#closeChat").click(function(){
+
+  $("#chatContainer").hide();
+
+});
+
+/* SWITCH TAB */
+
+function switchTab(tab){
+
+  $("#homeTab").hide();
+  $("#messagesTab").hide();
+  $("#helpTab").hide();
+
+  $(".tab-btn")
+  .removeClass("text-green-500")
+  .addClass("text-gray-400");
+
+  if(tab === "home"){
+
+    $("#homeTab").show();
+
+    $(".tab-btn")
+    .eq(0)
+    .removeClass("text-gray-400")
+    .addClass("text-green-500");
+  }
+
+  if(tab === "messages"){
+
+    $("#messagesTab").css(
+      "display",
+      "flex"
+    );
+
+    $(".tab-btn")
+    .eq(1)
+    .removeClass("text-gray-400")
+    .addClass("text-green-500");
+  }
+
+  if(tab === "help"){
+
+    $("#helpTab").show();
+
+    $(".tab-btn")
+    .eq(2)
+    .removeClass("text-gray-400")
+    .addClass("text-green-500");
+  }
+}
+
+/* FAQ */
+
+async function loadFaqs(){
+
+  const response =
+  await fetch(
+    "https://gsecurity-chatbot.onrender.com/faqs"
+  );
+
+  const data =
+  await response.json();
+
+  let html = `
+
+    <div class="bg-white rounded-2xl px-4 py-3 flex items-center gap-3 mb-5 shadow-sm">
+
+      <input
+      type="text"
+      id="faqSearch"
+      placeholder="Search for help"
+      class="flex-1 outline-none"
+      onkeyup="filterFaqs()"/>
+
+      <i class="fa-solid fa-magnifying-glass text-green-500"></i>
+
+    </div>
+
+    <div id="faqContainer"></div>
+  `;
+
+  $("#helpTab").html(html);
+
+  data.faqs.forEach((faq,index)=>{
+
+    $("#faqContainer").append(`
+
+      <div
+      class="bg-white rounded-3xl mb-4 shadow overflow-hidden faq-item"
+      data-question="${faq.question.toLowerCase()}">
+
+        <div
+        onclick="toggleFaq(${index})"
+        class="p-5 flex justify-between items-center cursor-pointer font-semibold">
+
+          <span>
+            ${faq.question}
+          </span>
+
+          <span id="icon-${index}">
+            +
+          </span>
+
+        </div>
+
+        <div
+        id="faq-${index}"
+        class="hidden px-5 pb-5 text-sm text-gray-600 leading-7">
+
+          ${faq.answer}
+
+        </div>
+
+      </div>
+
+    `);
+
+  });
+
+}
+
+function toggleFaq(index){
+
+  $(`#faq-${index}`).slideToggle(200);
+
+  const icon =
+  $(`#icon-${index}`);
+
+  icon.text(
+    icon.text() === "+"
+    ? "−"
+    : "+"
+  );
+
+}
+
+function filterFaqs(){
+
+  const value =
+  $("#faqSearch")
+  .val()
+  .toLowerCase();
+
+  $(".faq-item").each(function(){
+
+    const question =
+    $(this).data("question");
+
+    if(question.includes(value)){
+
+      $(this).show();
+
+    }else{
+
+      $(this).hide();
+    }
+
+  });
+
+}
+
+loadFaqs();
+
+/* QUICK MESSAGE */
+
+function quickMessage(text){
+
+  switchTab("messages");
+
+  input.val(text);
+
+  sendMessage();
+}
+
+/* SEND MESSAGE */
+
+async function sendMessage(){
+
+  const text =
+  input.val().trim();
+
+  if(!text) return;
+
+  messages.append(`
+
+    <div class="bg-green-500 text-white rounded-3xl rounded-br-md px-4 py-3 max-w-[85%] self-end">
+
+      ${text}
+
+    </div>
+
+  `);
+
+  input.val("");
+
+  const typingId =
+  "typing-" + Date.now();
+
+  messages.append(`
+
+    <div
+    id="${typingId}"
+    class="bg-gray-200 rounded-3xl rounded-bl-md px-4 py-3 max-w-[85%]">
+
+      Typing...
+
+    </div>
+
+  `);
+
+  messages.scrollTop(
+    messages[0].scrollHeight
+  );
+
+  try{
+
+    const response =
+    await fetch(
+      "https://gsecurity-chatbot.onrender.com/chat",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+          message:text
+        })
+      }
+    );
+
+    const data =
+    await response.json();
+
+    $(`#${typingId}`).remove();
+
+    messages.append(`
+
+      <div class="bg-gray-200 rounded-3xl rounded-bl-md px-4 py-3 max-w-[85%]">
+
+        ${data.reply}
+
+      </div>
+
+    `);
+
+  }catch(err){
+
+    console.log(err);
+
+    messages.append(`
+
+      <div class="bg-gray-200 rounded-3xl rounded-bl-md px-4 py-3 max-w-[85%]">
+
+        Server Error
+
+      </div>
+
+    `);
+
+  }
+
+  messages.scrollTop(
+    messages[0].scrollHeight
+  );
+
+}
+
+/* ENTER */
+
+input.on(
+  "keypress",
+  function(e){
+
+    if(e.key === "Enter"){
+
+      sendMessage();
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
